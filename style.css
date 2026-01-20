@@ -1,0 +1,224 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* --- THEME VARIABLES --- */
+body {
+  --snow-opacity: 0.55; /* Bright snow for day */
+  transition: background 0.6s ease;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: hidden;
+  padding-bottom: 50px;
+  
+  /* Default Day Mode (Desktop) */
+  background: 
+    url("snowland.png") bottom center / cover no-repeat,
+    linear-gradient(180deg, #9bd0ff, #eaf6ff);
+}
+
+/* Desktop Night Mode Sky */
+body.dark-mode {
+  --snow-opacity: 0.15; /* Much lighter snow for night */
+  background: 
+    url("snowland-night.png") bottom center / cover no-repeat, 
+    linear-gradient(180deg, #0a192f, #112240);
+}
+
+/* --- SNOW ANIMATION --- */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(white 1px, transparent 1px);
+  background-size: 18px 18px;
+  animation: snow 13s linear infinite;
+  opacity: var(--snow-opacity); 
+  transition: opacity 0.8s ease; 
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes snow {
+  from { background-position: 0 0; }
+  to { background-position: 0 100vh; }
+}
+
+/* --- MOBILE SPECIFIC FIXES --- */
+@media (max-width: 480px) {
+  body {
+    background: 
+      url("snowland-mobile.png") bottom center / cover no-repeat,
+      linear-gradient(180deg, #9bd0ff, #eaf6ff);
+    padding-bottom: 19vh !important;
+  }
+
+  body.dark-mode {
+    --snow-opacity: 0.15 !important; 
+    background: 
+      url("snowland-mobile-night.png") bottom center / cover no-repeat, 
+      linear-gradient(180deg, #0a192f, #112240) !important;
+  }
+
+  /* BULB ON MOBILE - SIZES NOW MATCH DESKTOP */
+  .bulb-btn {
+    right: 20px !important;
+    top: 10px !important;
+    width: 35px !important; 
+    height: 35px !important;
+    font-size: 18px !important;
+    background: rgba(255, 255, 255, 0.7) !important;
+    border: none !important;
+    animation: bulbGlow 2s infinite alternate !important;
+  }
+
+  /* Intense yellow glow for Night Mode */
+  body.dark-mode .bulb-btn {
+    background: rgba(255, 255, 150, 0.9) !important;
+    color: #555 !important;
+    animation: bulbGlowNight 1.5s infinite alternate !important;
+  }
+
+  .calculator {
+    width: 82vw !important;
+    max-width: 300px;
+    padding: 18px !important;
+    margin-left: 25px;
+  }
+
+  .snowman {
+    left: -75px !important; 
+    width: 115px !important;
+    bottom: -10px !important;
+  }
+
+  .santa-cap {
+    width: 135px !important;
+    top: -38px !important;
+    left: -38px !important;
+  }
+}
+
+/* --- GLOW ANIMATIONS --- */
+@keyframes bulbGlow {
+  from { box-shadow: 0 0 10px rgba(255, 255, 255, 0.5); }
+  to { box-shadow: 0 0 25px rgba(30, 123, 255, 0.6); }
+}
+
+@keyframes bulbGlowNight {
+  from { box-shadow: 0 0 15px #fff59d; }
+  to { box-shadow: 0 0 35px #fff14d, 0 0 10px #ffffff; }
+}
+
+/* --- BULB POSITIONED RIGHT (DESKTOP) --- */
+.bulb-btn {
+  position: absolute;
+  top: 10px;
+  right: 20px; 
+  pointer-events: auto;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 16px rgba(82, 82, 82, 0.2);
+  color: #1e7bff;
+  font-size: 18px;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+/* Glow bulb yellow at night */
+body.dark-mode .bulb-btn {
+  background: rgba(255, 255, 150, 0.9);
+  box-shadow: 0 0 20px rgba(255, 255, 150, 0.8);
+  color: #555;
+}
+
+/* --- CALCULATOR --- */
+.calculator {
+  width: 320px;
+  padding: 22px;
+  border-radius: 30px;
+  background: rgba(255,255,255,0.8);
+  backdrop-filter: blur(20px);
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+.snowman, .santa-cap {
+  position: absolute;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: 5;
+  cursor: pointer;
+  pointer-events: auto; 
+}
+
+.snowman { left: -145px; bottom: -14px; width: 160px; }
+.snowman:hover, .snowman:active { transform: translateY(-12px) rotate(-5deg); }
+
+.santa-cap { top: -48px; left: -64px; width: 185px; }
+.santa-cap:hover, .santa-cap:active { transform: translateY(8px) rotate(-8deg); }
+
+/* DISPLAY */
+#display {
+  width: 100%;
+  height: 70px;
+  margin-top: 30px; 
+  margin-bottom: 16px;
+  padding: 16px;
+  font-size: 26px;
+  text-align: right;
+  border-radius: 18px;
+  border: none;
+  background: rgba(255,255,255,0.95);
+  color: #002b55;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+}
+
+/* BUTTONS */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.glass {
+  height: 56px;
+  border-radius: 18px;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  background: linear-gradient(145deg, #ffffff, #e6f2ff);
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,0.4),
+    0 12px 30px rgba(0,0,0,0.25);
+  transition: all 0.25s ease;
+}
+
+.glass:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 0 18px rgba(0,123,255,0.65),
+    0 18px 35px rgba(0,0,0,0.45);
+}
+
+.glass:active { transform: scale(0.94); }
+
+.op { background: linear-gradient(145deg, #4da3ff, #1e7bff); color: #fff; }
+.danger { background: linear-gradient(145deg, #ff4d4d, #e60000); color: #fff; }
+.equal { grid-row: span 2; height: 120px; background: linear-gradient(180deg, #4da3ff, #005eff); color: #fff; }
+.zero { grid-column: span 2; }

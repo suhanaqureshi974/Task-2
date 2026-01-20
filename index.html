@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculator | Suhana Qureshi</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body class="light">
+
+  <div class="calculator winter">
+    <button id="themeToggle" class="bulb-btn">
+      <i class="ri-lightbulb-line"></i>
+    </button>
+
+    <img src="snowman.png" class="snowman" />
+    <img src="cap.png" class="santa-cap" />
+
+    <div class="history" id="history"></div>
+    <input type="text" id="display" disabled />
+
+    <div class="buttons">
+      <button class="glass danger">AC</button>
+      <button class="glass danger">DEL</button>
+      <button class="glass op">÷</button>
+      <button class="glass op">×</button>
+
+      <button class="glass">7</button>
+      <button class="glass">8</button>
+      <button class="glass">9</button>
+      <button class="glass op">−</button>
+
+      <button class="glass">4</button>
+      <button class="glass">5</button>
+      <button class="glass">6</button>
+      <button class="glass op">+</button>
+
+      <button class="glass">1</button>
+      <button class="glass">2</button>
+      <button class="glass">3</button>
+      <button class="glass equal">=</button>
+
+      <button class="glass zero">0</button>
+      <button class="glass">.</button>
+    </div>
+  </div>
+
+  <audio id="clickSound" src="click.mp3"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
